@@ -11,8 +11,8 @@
 - [**it-support**](https://github.com/arvoreeducacao-oss/it-support): a panel where IT looks after every company computer and phone.
 - [**Própolis**](https://github.com/arvoreeducacao-oss/propolis): a request board for people and AI agents, connected to Slack.
 - [**Leaf**](https://github.com/arvoreeducacao-oss/leaf): a Notion-style workspace on your own server.
-- [**MCP servers**](https://github.com/arvoreeducacao/arvore-mcp-servers): connect Claude and other AIs to the tools you use.
-- [**Repo Hub Manifest**](https://github.com/arvoreeducacao/rhm): many repositories in one workspace, from a single file.
-- [**Bug Jar**](https://github.com/arvoreeducacao/bug-jar): one script tag that collects what a bug report needs.
+- [**MCP servers**](https://github.com/arvoreeducacao-oss/arvore-mcp-servers): connect Claude and other AIs to the tools you use.
+- [**Repo Hub Manifest**](https://github.com/arvoreeducacao-oss/rhm): many repositories in one workspace, from a single file.
+- [**Bug Jar**](https://github.com/arvoreeducacao-oss/bug-jar): one script tag that collects what a bug report needs.
 
 Every project takes issues and pull requests. When yours is merged, get your badge at [oss.arvore.com.br](https://oss.arvore.com.br).
