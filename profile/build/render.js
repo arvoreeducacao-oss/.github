@@ -76,7 +76,7 @@ function drifters({ width, height, count, seed, fill = colors.teal }) {
   }).join('\n')
 }
 
-function revealLine({ id, value, size, weight, x, baseline, fill, begin, duration = 1 }) {
+function revealLine({ id, value, size, weight, x, baseline, fill, begin, duration = 1, caret = colors.teal }) {
   const { svg, width } = text(value, { size, weight, x, y: baseline, fill })
   const top = baseline - size
   const height = size * 1.4
@@ -84,7 +84,7 @@ function revealLine({ id, value, size, weight, x, baseline, fill, begin, duratio
   <animate attributeName="width" values="0;${Math.ceil(width + 12)}" dur="${duration}s" begin="${begin}s" fill="freeze" ${ease}/>
 </rect></clipPath>
 <g clip-path="url(#${id})">${svg}</g>
-<rect x="${x}" y="${top + size * 0.12}" width="4" height="${size * 1.02}" rx="2" fill="${colors.teal}" opacity="0">
+<rect x="${x}" y="${top + size * 0.12}" width="4" height="${size * 1.02}" rx="2" fill="${caret}" opacity="0">
   <animate attributeName="x" values="${x};${x + width + 8}" dur="${duration}s" begin="${begin}s" fill="freeze" ${ease}/>
   <animate attributeName="opacity" values="0;1;1;0" keyTimes="0;0.05;0.85;1" dur="${duration + 0.3}s" begin="${begin}s" fill="freeze"/>
 </rect>`
@@ -186,8 +186,8 @@ ${drawing}
   <g transform="translate(${margin} 62) scale(${logoScale.toFixed(4)})"><path d="${wordmark.d}" fill="${colors.white}" fill-rule="evenodd"/></g>
 </g>
 <g opacity="0">${riseIn(0.45, 10)}${eyebrow.svg}</g>
-${revealLine({ id: 'l1', value: headline[0], size: 58, weight: 'bold', x: margin, baseline: 236, fill: colors.white, begin: 0.8 })}
-${revealLine({ id: 'l2', value: headline[1], size: 58, weight: 'bold', x: margin, baseline: 300, fill: accent, begin: 1.7, duration: 0.8 })}
+${revealLine({ id: 'l1', value: headline[0], size: 58, weight: 'bold', x: margin, baseline: 236, fill: colors.white, begin: 0.8, caret: accent })}
+${revealLine({ id: 'l2', value: headline[1], size: 58, weight: 'bold', x: margin, baseline: 300, fill: accent, begin: 1.7, duration: 0.8, caret: accent })}
 <g opacity="0">${riseIn(2.5, 10)}${sub1.svg}${sub2.svg}</g>
 </g>
 </svg>
@@ -252,7 +252,10 @@ export function renderCard({ name, blurb, stars, language, index }) {
 `
 }
 
-export function renderFooter() {
+export function renderFooter(palette = {}) {
+  const accent = palette.accent ?? colors.teal
+  const accentDeep = palette.accentDeep ?? colors.tealDeep
+  const background = palette.background ?? colors.navy
   const width = 1280
   const height = 150
   const count = 34
@@ -263,7 +266,7 @@ export function renderFooter() {
     const x = Math.round(i * gap + gap / 2 - 5.5 * scale)
     const y = Math.round(height - 18 - 16 * scale)
     const begin = (i * 0.06).toFixed(2)
-    const fill = i % 3 === 0 ? colors.tealDeep : colors.teal
+    const fill = i % 3 === 0 ? accentDeep : accent
     return `<g transform="translate(${x} ${y + 16 * scale}) scale(${scale})"><g transform="scale(1 0)">
   <animateTransform attributeName="transform" type="scale" values="1 0;1 1.12;1 1" keyTimes="0;0.7;1" dur="0.9s" begin="${begin}s" fill="freeze"/>
   <g transform="translate(0 -16)"><g>
@@ -277,9 +280,9 @@ export function renderFooter() {
 <title>Árvore</title>
 <defs><clipPath id="frame"><rect width="${width}" height="${height}" rx="22"/></clipPath></defs>
 <g clip-path="url(#frame)">
-<rect width="${width}" height="${height}" fill="${colors.navy}"/>
+<rect width="${width}" height="${height}" fill="${background}"/>
 ${sprouts}
-<rect y="${height - 18}" width="${width}" height="18" fill="${colors.navySoft}"/>
+<rect y="${height - 18}" width="${width}" height="18" fill="${accentDeep}" opacity="0.28"/>
 </g>
 </svg>
 `

@@ -9,5 +9,5 @@ if (!target) throw new Error('Usage: node heroes-build.js <folder>')
 for (const [organization, hero] of Object.entries(heroes)) {
   mkdirSync(join(target, organization), { recursive: true })
   writeFileSync(join(target, organization, 'hero.svg'), renderHero(hero))
-  writeFileSync(join(target, organization, 'footer.svg'), renderFooter())
+  writeFileSync(join(target, organization, 'footer.svg'), renderFooter(hero.palette))
 }
